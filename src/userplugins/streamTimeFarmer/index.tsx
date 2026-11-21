@@ -31,7 +31,7 @@ export const settings = definePluginSettings({
     },
     muteMic: {
         type: OptionType.BOOLEAN,
-        description: "Mute your mic when the farm joins the call. It's unmuted again when the farm stops.",
+        description: "Mute your mic when the farm joins the call. It's unmuted again when the farm stops. Deafen Both mutes it too, so this only matters with that off.",
         default: true
     },
     muteCallSounds: {
@@ -87,6 +87,17 @@ export const settings = definePluginSettings({
     addTime: {
         type: OptionType.COMPONENT,
         component: () => <AddTimePanel />
+    },
+    jobBoxSpot: {
+        type: OptionType.CUSTOM,
+        default: null as { right: number; top: number; } | null,
+        description: ""
+    },
+    jobBoxSmall: {
+        type: OptionType.BOOLEAN,
+        description: "The Add Streaming Time progress box is minimized.",
+        default: true,
+        hidden: true
     },
     profiles: {
         type: OptionType.CUSTOM,
