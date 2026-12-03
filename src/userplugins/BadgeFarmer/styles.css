@@ -1,0 +1,1368 @@
+.vc-badge-farmer-root {
+    --bf-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --bf-radius: 10px;
+    --bf-radius-inner: 8px;
+    --bf-surface: var(--background-base-lower, var(--background-secondary));
+    --bf-raised: var(--background-surface-high, var(--background-secondary-alt));
+    --bf-border: var(--border-subtle, rgb(128 132 142 / 20%));
+    --bf-accent: var(--brand-500, #5865f2);
+    --bf-positive: var(--status-positive, #23a55a);
+    --bf-warning: var(--status-warning, #f0b232);
+    --bf-muted: var(--text-muted, #949ba4);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--text-default);
+}
+
+/* Header */
+
+.vc-badge-farmer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.vc-badge-farmer-title {
+    margin: 0;
+    color: var(--text-strong, var(--header-primary));
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.01em;
+}
+
+.vc-badge-farmer-subtitle {
+    margin: 2px 0 0;
+    color: var(--bf-muted);
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.vc-badge-farmer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border: 1px solid var(--bf-border);
+    border-radius: 999px;
+    color: var(--bf-muted);
+    font-size: 12px;
+    font-weight: 600;
+    transition:
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.vc-badge-farmer-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentcolor;
+    opacity: 0.6;
+}
+
+.vc-badge-farmer-status-on {
+    border-color: color-mix(in srgb, var(--bf-positive) 40%, transparent);
+    color: var(--bf-positive);
+}
+
+.vc-badge-farmer-status-on::before {
+    opacity: 1;
+}
+
+/* Account progress overview */
+
+.vc-badge-farmer-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius);
+    background: var(--bf-surface);
+}
+
+.vc-badge-farmer-overview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.vc-badge-farmer-overview-title {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.vc-badge-farmer-overview-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vc-badge-farmer-tracks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+@media (max-width: 560px) {
+    .vc-badge-farmer-tracks {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vc-badge-farmer-track-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--input-background));
+    color: var(--text-default);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 140ms ease,
+        background-color 140ms ease;
+}
+
+.vc-badge-farmer-track-card-active {
+    border-color: color-mix(in srgb, var(--bf-accent) 55%, var(--bf-border));
+    background: var(--bf-raised);
+}
+
+.vc-badge-farmer-track-card:focus-visible {
+    outline: 2px solid var(--border-focus, var(--bf-accent));
+    outline-offset: -1px;
+}
+
+.vc-badge-farmer-track-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.vc-badge-farmer-track-img {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.vc-badge-farmer-track-img-dim {
+    opacity: 0.35;
+    filter: grayscale(0.6);
+}
+
+.vc-badge-farmer-track-fallback {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    border-radius: 7px;
+    background: var(--bf-raised);
+    color: var(--bf-accent);
+}
+
+.vc-badge-farmer-track-fallback-dim {
+    color: var(--bf-muted);
+    opacity: 0.5;
+}
+
+.vc-badge-farmer-track-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.vc-badge-farmer-track-name {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 15px;
+}
+
+.vc-badge-farmer-track-tier {
+    overflow: hidden;
+    color: var(--bf-muted);
+    font-size: 11px;
+    line-height: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-track-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.vc-badge-farmer-track-value {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-track-unit {
+    color: var(--bf-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-track-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--background-mod-subtle, rgb(128 132 142 / 16%));
+    overflow: hidden;
+}
+
+.vc-badge-farmer-track-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bf-positive);
+    transition: width 300ms var(--bf-ease);
+}
+
+.vc-badge-farmer-track-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.vc-badge-farmer-track-next {
+    overflow: hidden;
+    color: var(--bf-muted);
+    font-size: 11px;
+    line-height: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-track-pending {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bf-accent) 16%, transparent);
+    color: var(--bf-accent);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-baseline-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--bf-border);
+    animation: vc-badge-farmer-fade 140ms var(--bf-ease);
+}
+
+.vc-badge-farmer-baseline-note {
+    margin: 0;
+    color: var(--bf-muted);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+.vc-badge-farmer-baseline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+
+.vc-badge-farmer-baseline-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vc-badge-farmer-ghost-sm {
+    padding: 4px 9px;
+    font-size: 11px;
+}
+
+.vc-badge-farmer-ghost-danger {
+    color: var(--text-feedback-critical, #f23f43);
+}
+
+.vc-badge-farmer-live-right-note {
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Live run card */
+
+.vc-badge-farmer-live {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius);
+    background: var(--bf-surface);
+    animation: vc-badge-farmer-rise 220ms var(--bf-ease);
+}
+
+.vc-badge-farmer-live-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vc-badge-farmer-live-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vc-badge-farmer-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bf-positive);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--bf-positive) 45%, transparent);
+    animation: vc-badge-farmer-pulse 2.2s ease-out infinite;
+}
+
+.vc-badge-farmer-pulse-paused {
+    background: var(--bf-warning);
+    box-shadow: none;
+    animation: none;
+}
+
+.vc-badge-farmer-live-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.vc-badge-farmer-live-number {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-live-status-text {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+}
+
+.vc-badge-farmer-live-target {
+    color: var(--bf-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-live-pct {
+    margin-left: auto;
+    color: var(--bf-muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--background-mod-subtle, rgb(128 132 142 / 14%));
+    overflow: hidden;
+}
+
+.vc-badge-farmer-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bf-accent);
+    transition: width 360ms var(--bf-ease);
+}
+
+.vc-badge-farmer-bar-fill-active {
+    min-width: 6px;
+}
+
+.vc-badge-farmer-live-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vc-badge-farmer-live-detail {
+    overflow: hidden;
+    color: var(--bf-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Finished card */
+
+.vc-badge-farmer-done {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--bf-positive) 35%, transparent);
+    border-radius: var(--bf-radius);
+    background: color-mix(in srgb, var(--bf-positive) 8%, transparent);
+    animation: vc-badge-farmer-rise 220ms var(--bf-ease);
+}
+
+.vc-badge-farmer-done-failed {
+    border-color: color-mix(in srgb, var(--bf-warning) 40%, transparent);
+    background: color-mix(in srgb, var(--bf-warning) 8%, transparent);
+}
+
+.vc-badge-farmer-done-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--bf-positive);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vc-badge-farmer-done-failed .vc-badge-farmer-done-mark {
+    background: var(--bf-warning);
+    color: #111;
+}
+
+.vc-badge-farmer-done-text {
+    flex: 1 1 auto;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+/* Tabs */
+
+.vc-badge-farmer-tabs {
+    position: relative;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 4px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius);
+    background: var(--bf-surface);
+}
+
+.vc-badge-farmer-tabs-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    border-radius: 6px;
+    background: var(--bf-raised);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 16%);
+    transition: transform 240ms var(--bf-ease);
+}
+
+.vc-badge-farmer-tab {
+    position: relative;
+    z-index: 1;
+    padding: 7px 6px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--bf-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 140ms ease;
+}
+
+.vc-badge-farmer-tab-on {
+    color: var(--text-strong, var(--header-primary));
+}
+
+.vc-badge-farmer-tab:focus-visible {
+    outline: 2px solid var(--border-focus, var(--bf-accent));
+    outline-offset: -2px;
+}
+
+/* Strategy pills */
+
+.vc-badge-farmer-subtabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--input-background));
+}
+
+.vc-badge-farmer-subtab {
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--bf-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 140ms ease,
+        color 140ms ease;
+}
+
+.vc-badge-farmer-subtab-on {
+    background: var(--bf-raised);
+    color: var(--text-strong, var(--header-primary));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 16%);
+}
+
+.vc-badge-farmer-subtab:focus-visible {
+    outline: 2px solid var(--border-focus, var(--bf-accent));
+    outline-offset: -2px;
+}
+
+.vc-badge-farmer-subtab:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Mode panel */
+
+.vc-badge-farmer-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius);
+    background: var(--bf-surface);
+    animation: vc-badge-farmer-fade 160ms var(--bf-ease);
+}
+
+.vc-badge-farmer-intro {
+    margin: 0;
+    color: var(--text-default);
+    font-size: 13px;
+    line-height: 19px;
+}
+
+.vc-badge-farmer-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+
+.vc-badge-farmer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.vc-badge-farmer-field-label {
+    color: var(--bf-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vc-badge-farmer-input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--input-background));
+    transition:
+        border-color 140ms ease,
+        box-shadow 140ms ease;
+}
+
+.vc-badge-farmer-input-wrap:focus-within {
+    border-color: var(--bf-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bf-accent) 22%, transparent);
+}
+
+.vc-badge-farmer-input-invalid,
+.vc-badge-farmer-input-invalid:focus-within {
+    border-color: var(--text-feedback-critical, #f23f43);
+    box-shadow: none;
+}
+
+.vc-badge-farmer-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--text-default);
+    font-family: inherit;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.vc-badge-farmer-input::placeholder {
+    color: var(--text-subtle, var(--bf-muted));
+}
+
+.vc-badge-farmer-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.vc-badge-farmer-input-suffix {
+    padding-right: 11px;
+    color: var(--bf-muted);
+    font-size: 12px;
+    user-select: none;
+}
+
+.vc-badge-farmer-clear {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border: 0;
+    background: none;
+    color: var(--bf-muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vc-badge-farmer-clear:hover {
+    color: var(--text-default);
+}
+
+.vc-badge-farmer-field-note {
+    min-height: 16px;
+    color: var(--bf-muted);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.vc-badge-farmer-field-error {
+    color: var(--text-feedback-critical, #f23f43);
+}
+
+/* Stream source selector, toggles, & viewer helper */
+
+.vc-badge-farmer-voice-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--input-background));
+    color: var(--bf-muted);
+    font-size: 13px;
+}
+
+.vc-badge-farmer-voice-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--bf-muted);
+}
+
+.vc-badge-farmer-voice-bar-warn {
+    border-color: color-mix(in srgb, var(--bf-warning) 35%, transparent);
+    color: var(--text-default);
+}
+
+.vc-badge-farmer-voice-bar-warn .vc-badge-farmer-voice-dot {
+    background: var(--bf-warning);
+}
+
+.vc-badge-farmer-voice-bar-ok {
+    border-color: color-mix(in srgb, var(--bf-positive) 35%, transparent);
+    color: var(--text-default);
+}
+
+.vc-badge-farmer-voice-bar-ok .vc-badge-farmer-voice-dot {
+    background: var(--bf-positive);
+}
+
+.vc-badge-farmer-voice-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-select-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.vc-badge-farmer-picker-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 11px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--input-background));
+    color: var(--text-default);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 140ms ease,
+        box-shadow 140ms ease,
+        background-color 140ms ease;
+}
+
+.vc-badge-farmer-picker-btn-open,
+.vc-badge-farmer-picker-btn:focus-visible {
+    border-color: var(--bf-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bf-accent) 22%, transparent);
+    outline: 0;
+}
+
+.vc-badge-farmer-picker-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.vc-badge-farmer-picker-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-picker-chevron {
+    flex: 0 0 auto;
+    color: var(--bf-muted);
+    transition:
+        transform 180ms var(--bf-ease),
+        color 140ms ease;
+}
+
+.vc-badge-farmer-picker-chevron-open {
+    color: var(--text-default);
+    transform: rotate(180deg);
+}
+
+.vc-badge-farmer-popover {
+    --bf-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --bf-border: var(--border-subtle, rgb(128 132 142 / 22%));
+    --bf-accent: var(--brand-500, #5865f2);
+    --bf-muted: var(--text-muted, #949ba4);
+
+    position: fixed;
+    z-index: 10002;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px;
+    overflow-y: auto;
+    border: 1px solid var(--bf-border);
+    border-radius: 10px;
+    background: var(--background-surface-high, var(--background-floating, #18191c));
+    color: var(--text-default);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thin-thumb) transparent;
+    animation: vc-badge-farmer-fade 140ms var(--bf-ease);
+}
+
+.vc-badge-farmer-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--text-default);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease,
+        color 120ms ease;
+}
+
+.vc-badge-farmer-option-active {
+    background: var(--background-mod-subtle, rgb(128 132 142 / 14%));
+}
+
+.vc-badge-farmer-option-selected {
+    color: var(--text-strong, var(--header-primary));
+    font-weight: 600;
+}
+
+.vc-badge-farmer-option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-option-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.vc-badge-farmer-option-tag {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--background-mod-subtle, rgb(128 132 142 / 14%));
+    color: var(--bf-muted);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+}
+
+.vc-badge-farmer-option-check {
+    color: var(--bf-accent);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.vc-badge-farmer-toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.vc-badge-farmer-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--input-background));
+    color: var(--text-default);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 140ms ease,
+        background-color 140ms ease;
+}
+
+.vc-badge-farmer-toggle:focus-visible {
+    outline: 2px solid var(--border-focus, var(--bf-accent));
+    outline-offset: -1px;
+}
+
+.vc-badge-farmer-toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.vc-badge-farmer-toggle-on {
+    border-color: color-mix(in srgb, var(--bf-accent) 45%, var(--bf-border));
+}
+
+.vc-badge-farmer-toggle-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.vc-badge-farmer-toggle-title {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 17px;
+}
+
+.vc-badge-farmer-toggle-note {
+    color: var(--bf-muted);
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.vc-badge-farmer-switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--background-mod-subtle, rgb(128 132 142 / 28%));
+    transition: background-color 160ms ease;
+}
+
+.vc-badge-farmer-switch-on {
+    background: var(--bf-accent);
+}
+
+.vc-badge-farmer-switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 160ms var(--bf-ease);
+}
+
+.vc-badge-farmer-switch-on .vc-badge-farmer-switch-knob {
+    transform: translateX(14px);
+}
+
+.vc-badge-farmer-alt-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--bf-raised);
+}
+
+.vc-badge-farmer-alt-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.vc-badge-farmer-alt-title {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 17px;
+}
+
+.vc-badge-farmer-alt-note {
+    color: var(--bf-muted);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.vc-badge-farmer-alt-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+/* Game picker */
+
+.vc-badge-farmer-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vc-badge-farmer-results {
+    display: flex;
+    flex-direction: column;
+    max-height: 220px;
+    padding: 4px;
+    overflow-y: auto;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--background-base-lowest, var(--bf-surface));
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thin-thumb) transparent;
+    animation: vc-badge-farmer-fade 140ms var(--bf-ease);
+}
+
+.vc-badge-farmer-result {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-default);
+    text-align: left;
+    cursor: pointer;
+}
+
+.vc-badge-farmer-result-active {
+    background: var(--background-mod-subtle, rgb(128 132 142 / 14%));
+}
+
+.vc-badge-farmer-result-name {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-result-meta {
+    flex: 0 0 auto;
+    max-width: 45%;
+    overflow: hidden;
+    color: var(--bf-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-picked {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 10px 9px 12px;
+    border: 1px solid var(--bf-border);
+    border-radius: var(--bf-radius-inner);
+    background: var(--bf-raised);
+    animation: vc-badge-farmer-fade 140ms var(--bf-ease);
+}
+
+.vc-badge-farmer-picked-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.vc-badge-farmer-picked-name {
+    overflow: hidden;
+    color: var(--text-strong, var(--header-primary));
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-badge-farmer-picked-meta {
+    color: var(--bf-muted);
+    font-size: 12px;
+}
+
+.vc-badge-farmer-ghost {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border: 1px solid var(--bf-border);
+    border-radius: 7px;
+    background: none;
+    color: var(--text-default);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 140ms ease,
+        transform 100ms ease-out;
+}
+
+.vc-badge-farmer-ghost:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.vc-badge-farmer-ghost:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Tier meter */
+
+.vc-badge-farmer-tiers {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vc-badge-farmer-tiers-track {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 4px;
+}
+
+.vc-badge-farmer-tier {
+    flex: 1 1 0;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--background-mod-subtle, rgb(128 132 142 / 18%));
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        transform 120ms ease;
+}
+
+.vc-badge-farmer-tier:disabled {
+    cursor: default;
+}
+
+.vc-badge-farmer-tier:focus-visible {
+    outline: 2px solid var(--border-focus, var(--bf-accent));
+    outline-offset: 2px;
+}
+
+.vc-badge-farmer-tier-earned {
+    background: var(--bf-positive);
+}
+
+.vc-badge-farmer-tier-on {
+    background: var(--bf-accent);
+}
+
+.vc-badge-farmer-tiers-label {
+    flex: 0 0 auto;
+    min-width: 96px;
+    color: var(--text-default);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Flow steps for "All three" */
+
+.vc-badge-farmer-flow {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: bf-step;
+}
+
+.vc-badge-farmer-flow-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 0 14px 38px;
+    counter-increment: bf-step;
+}
+
+.vc-badge-farmer-flow-step:last-child {
+    padding-bottom: 0;
+}
+
+.vc-badge-farmer-flow-step::before {
+    content: counter(bf-step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--bf-border);
+    border-radius: 50%;
+    background: var(--bf-raised);
+    color: var(--text-strong, var(--header-primary));
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vc-badge-farmer-flow-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    bottom: 4px;
+    left: 12px;
+    width: 1px;
+    background: var(--bf-border);
+}
+
+.vc-badge-farmer-flow-name {
+    padding-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vc-badge-farmer-flow-note {
+    color: var(--bf-muted);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+/* Action row */
+
+.vc-badge-farmer-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 2px;
+}
+
+.vc-badge-farmer-start {
+    min-width: 132px;
+    border-radius: var(--bf-radius-inner);
+    transition:
+        transform 100ms ease-out,
+        opacity 140ms ease;
+}
+
+.vc-badge-farmer-start:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.vc-badge-farmer-eta {
+    color: var(--bf-muted);
+    font-size: 12px;
+}
+
+/* Callouts */
+
+.vc-badge-farmer-callout {
+    padding: 10px 12px;
+    border-radius: var(--bf-radius-inner);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+.vc-badge-farmer-callout-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vc-badge-farmer-callout-warn {
+    background: var(--background-feedback-mod-warning, rgb(240 178 50 / 12%));
+    color: var(--text-feedback-warning, var(--text-default));
+}
+
+.vc-badge-farmer-callout-danger {
+    background: var(--background-feedback-mod-critical, rgb(242 63 67 / 12%));
+    color: var(--text-feedback-critical, var(--text-default));
+}
+
+.vc-badge-farmer-footnote {
+    margin: 0;
+    padding: 0 2px;
+    color: var(--bf-muted);
+    font-size: 12px;
+    line-height: 17px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .vc-badge-farmer-tab:not(.vc-badge-farmer-tab-on):hover,
+    .vc-badge-farmer-subtab:not(.vc-badge-farmer-subtab-on):hover:not(:disabled) {
+        color: var(--text-default);
+    }
+
+    .vc-badge-farmer-ghost:hover:not(:disabled) {
+        background: var(--background-mod-subtle, rgb(128 132 142 / 14%));
+    }
+
+    .vc-badge-farmer-picker-btn:hover:not(:disabled):not(.vc-badge-farmer-picker-btn-open),
+    .vc-badge-farmer-toggle:hover:not(:disabled),
+    .vc-badge-farmer-track-card:hover:not(.vc-badge-farmer-track-card-active) {
+        border-color: var(--border-normal, rgb(128 132 142 / 34%));
+    }
+
+    .vc-badge-farmer-tier:hover:not(:disabled) {
+        transform: scaleY(1.35);
+    }
+}
+
+@keyframes vc-badge-farmer-rise {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+}
+
+@keyframes vc-badge-farmer-fade {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+}
+
+@keyframes vc-badge-farmer-pulse {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--bf-positive) 45%, transparent);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 6px transparent;
+    }
+}
+
+.vc-badge-farmer-modal-body {
+    padding: 0 4px 10px;
+}
+
+.vc-badge-farmer-root-modal {
+    gap: 10px;
+}
+
+.vc-badge-farmer-header-btn-busy {
+    color: var(--bf-positive) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vc-badge-farmer-live,
+    .vc-badge-farmer-done,
+    .vc-badge-farmer-panel,
+    .vc-badge-farmer-results,
+    .vc-badge-farmer-picked,
+    .vc-badge-farmer-popover {
+        animation-name: vc-badge-farmer-fade-only;
+    }
+
+    .vc-badge-farmer-pulse {
+        animation: none;
+    }
+
+    .vc-badge-farmer-tabs-thumb,
+    .vc-badge-farmer-bar-fill,
+    .vc-badge-farmer-tier,
+    .vc-badge-farmer-picker-chevron,
+    .vc-badge-farmer-switch-knob {
+        transition: none;
+    }
+}
+
+@keyframes vc-badge-farmer-fade-only {
+    from {
+        opacity: 0;
+    }
+}
