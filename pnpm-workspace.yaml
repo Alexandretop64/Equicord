@@ -12,7 +12,7 @@ catalog:
     "@stylistic/eslint-plugin": "^5.10.0"
     "@types/chrome": ^0.3.10
     "@types/fs-extra": "^11.0.4"
-    "@types/node": ^26.6.11
+    "@types/node": ^26.6.12
     "@types/react": "19.2.3"
     "@types/react-dom": "19.2.3"
     "@types/yazl": "^3.3.1"
@@ -43,7 +43,7 @@ catalog:
     "svgo": "^4.1.0"
     "ts-patch": "^3.3.0"
     "ts-pattern": ^5.9.2
-    "tsx": "^4.23.15"
+    "tsx": ^4.23.16
     "type-fest": "^5.10.0"
     "typescript": "^6.0.3"
     "typescript-transform-paths": "^3.5.6"

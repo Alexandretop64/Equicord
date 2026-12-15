@@ -10,6 +10,7 @@ import { useEffect, useState } from "@webpack/common";
 
 import { notify as baseNotify } from "./notify";
 import { changeStreamProfile } from "..";
+import { friendsOn } from "./friends";
 import { currentUserId, profileFor, type StreamRole, updateProfileFor } from "../profile";
 import { type LedgerRow, pendingFor, statusOk } from "./ledger";
 import { MAX_CLAIM_S } from "./raiser";
@@ -141,6 +142,20 @@ function restoreRole(j: StreamJob) {
     }
 }
 
+// Friends mode turned on or off while a job runs: the farm needs the streamer role, Friends mode must not have it.
+export function syncJobRole() {
+    const j = job;
+    const me = currentUserId();
+    if (!j || !me || j.userId !== me || j.roleBefore === "streamer") return;
+    const want: StreamRole = friendsOn() ? j.roleBefore : "streamer";
+    if (profileFor(me).role === want) return;
+    try {
+        changeStreamProfile({ role: want });
+    } catch (e) {
+        logger.error("Couldn't switch StreamIdler's role", e);
+    }
+}
+
 export function startJob(totalS: number) {
     const me = currentUserId();
     const total = Math.round(totalS);
@@ -148,7 +163,8 @@ export function startJob(totalS: number) {
     const roleBefore = profileFor(me).role;
     const startedAt = lastStartedAt = Math.max(Date.now(), lastStartedAt + 1);
     setJob({ userId: me, total, remaining: total, sent: [], startedAt, roleBefore });
-    if (roleBefore !== "streamer") changeStreamProfile({ role: "streamer" });
+    // Friends mode runs on the user's own Go Live; switching to the streamer role would start the farm's call.
+    if (roleBefore !== "streamer" && !friendsOn()) changeStreamProfile({ role: "streamer" });
     logger.info(`Adding ${total}s of streaming time`);
     return true;
 }

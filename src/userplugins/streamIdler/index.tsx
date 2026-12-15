@@ -13,6 +13,7 @@ import definePlugin, { OptionType } from "@utils/types";
 import { FluxDispatcher } from "@webpack/common";
 
 import { AddTimePanel, openAddStreamTime, startAddTime, stopAddTime } from "./addTime";
+import { syncJobRole } from "./addTime/job";
 import { enterAfk, exitAfk } from "./afk";
 import { mountCallWidget, unmountCallWidget } from "./CallWidget";
 import { startKeepAwake, stopKeepAwake, syncKeepAwake } from "./keepAwake";
@@ -87,6 +88,20 @@ export const settings = definePluginSettings({
         type: OptionType.BOOLEAN,
         description: "While an Add Streaming Time job runs, only go live for a few minutes around each hourly send and close the farm window in between. Discord only counts one report an hour, so the job adds the same time. The farm's own counter stops adding up while it rests.",
         default: false
+    },
+    addTimeFriends: {
+        type: OptionType.BOOLEAN,
+        description: "Friends mode: Add Streaming Time runs on your own Go Live in any call while a friend watches, instead of the farm. No second account or farm window needed.",
+        default: false,
+        onChange: () => syncJobRole()
+    },
+    friendsRestart: {
+        type: OptionType.SELECT,
+        description: "In Friends mode, your stream has to restart for a second about every 5 hours to keep adding time. Pick whether it does that on its own or asks you first with a box at the top of Discord.",
+        options: [
+            { label: "Never interrupt (ask me first)", value: "ask", default: true },
+            { label: "Quick restart on its own", value: "quick" }
+        ]
     },
     reportEvery: {
         type: OptionType.SELECT,
