@@ -219,9 +219,6 @@ catalogs:
     '@types/react-dom':
       specifier: 19.2.3
       version: 19.2.3
-    '@types/yazl':
-      specifier: ^3.3.1
-      version: 3.3.1
     '@vap/core':
       specifier: 0.0.12
       version: 0.0.12
@@ -404,9 +401,6 @@ importers:
       '@types/react-dom':
         specifier: 'catalog:'
         version: 19.2.3(@types/react@19.2.3)
-      '@types/yazl':
-        specifier: 'catalog:'
-        version: 3.3.1
       '@vencord/discord-types':
         specifier: link:packages/discord-types
         version: link:packages/discord-types
@@ -1049,11 +1043,16 @@ packages:
   '@types/react@19.2.3':
     resolution: {integrity: sha512-k5dJVszUiNr1DSe8Cs+knKR6IrqhqdhpUwzqhkS8ecQTSf3THNtbfIp/umqHMpX2bv+9dkx3fwDv/86LcSfvSg==}
 
+<<<<<<< HEAD
   '@types/yazl@3.3.1':
     resolution: {integrity: sha512-DIWfCKpsTp6hE5BDBHV3+fIL/bLUF9Bv13iDrWnMlmhQpH67buNvI291ZauQ1xcccxK3FqQ9honnXpq4R8NMuQ==}
 
   '@typescript-eslint/types@8.76.0':
     resolution: {integrity: sha512-24hyaXm6fNuSu0vsfyRuhVRqh0EVlKEu0cSswcC2+j/1TwZgEkiP7ubE+u9D4NRO0HyUpdC/I6K+BrFfG4VU+g==}
+=======
+  '@typescript-eslint/types@8.75.0':
+    resolution: {integrity: sha512-bDZr54iF5Mv8+sgb4bMmR/mnEDW2MC8Ge0ZtCTWyHNOtNgYWrV4QzJsw6/pTXmpduX6TSKKExuX/ylh4rFIePg==}
+>>>>>>> upstream/main
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@vap/core@0.0.12':
@@ -1941,11 +1940,15 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
+<<<<<<< HEAD
   '@types/yazl@3.3.1':
     dependencies:
       '@types/node': 26.6.12
 
   '@typescript-eslint/types@8.76.0': {}
+=======
+  '@typescript-eslint/types@8.75.0': {}
+>>>>>>> upstream/main
 
   '@vap/core@0.0.12':
     dependencies:
