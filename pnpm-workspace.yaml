@@ -34,7 +34,7 @@ catalog:
     "nanoid": "^5.1.16"
     "native-file-system-adapter": "^3.0.1"
     "oxfmt": "^0.75.0"
-    "oxlint": ^1.98.0
+    "oxlint": ^1.99.0
     "oxlint-tsgolint": ^7.1.2000
     "p-limit": "^7.3.3"
     "puppeteer-core": ^25.19.0
