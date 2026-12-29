@@ -34,7 +34,7 @@ catalog:
     "nanoid": "^5.1.16"
     "native-file-system-adapter": "^3.0.1"
     "oxfmt": "^0.75.0"
-    "oxlint": ^1.99.0
+    "oxlint": ^1.100.0
     "oxlint-tsgolint": ^7.1.2000
     "p-limit": "^7.3.3"
     "puppeteer-core": ^25.19.0
@@ -42,7 +42,7 @@ catalog:
     "svgo": "^4.1.0"
     "ts-patch": "^3.3.0"
     "ts-pattern": ^5.9.2
-    "tsx": ^4.23.16
+    "tsx": ^4.23.18
     "type-fest": "^5.10.0"
     "typescript": "^6.0.3"
     "typescript-transform-paths": "^3.5.6"
