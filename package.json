@@ -17,6 +17,7 @@
         "build": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/build.mjs",
         "buildStandalone": "pnpm build --standalone",
         "buildWeb": "node --require=./scripts/suppressExperimentalWarnings.js scripts/build/buildWeb.mjs",
+        "updUPS": "node scripts/updateUserPlugins.mjs",
         "buildWebStandalone": "pnpm buildWeb --standalone",
         "buildReporter": "pnpm buildWebStandalone --reporter --skip-extension",
         "buildReporterDesktop": "pnpm build --reporter",
@@ -27,7 +28,6 @@
         "generatePluginJson": "tsx scripts/generatePluginList.ts",
         "generateEquicordPluginJson": "tsx scripts/generatePluginList.ts --equicord",
         "generateVencordPluginJson": "tsx scripts/generatePluginList.ts --vencord",
-        "updUPS": "tsx scripts/updateUsrPlugins.ts",
         "generateTypes": "tspc --emitDeclarationOnly --declaration --outDir packages/vencord-types --allowJs false",
         "inject": "node scripts/runInstaller.mjs -- --install",
         "uninject": "node scripts/runInstaller.mjs -- --uninstall",
@@ -59,6 +59,7 @@
         "jsqr": "catalog:",
         "nanoid": "catalog:",
         "native-file-system-adapter": "catalog:",
+        "virtual-merge": "^1.0.2",
         "yaml-js": "catalog:"
     },
     "devDependencies": {
@@ -94,5 +95,5 @@
     "engines": {
         "node": ">=22"
     },
-    "packageManager": "pnpm@12.29.0"
+    "packageManager": "pnpm@12.31.0"
 }
